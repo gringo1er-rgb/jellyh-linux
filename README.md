@@ -1,0 +1,47 @@
+# JellyH pour Ubuntu
+
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.3 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Installation
+
+```bash
+sudo apt install ./jellyh_0.1.0-1_amd64.deb
+```
+
+Puis lancez **JellyH** depuis le menu des applications, ajoutez l'adresse de votre serveur Jellyfin dans l'application.
+
+Le fichier `SHA256SUMS.txt` permet de vérifier l'intégrité du paquet :
+
+```bash
+sha256sum -c SHA256SUMS.txt
+```
+
+### Codecs
+
+Pour une lecture fluide du H.264/AAC (la plupart des films), installez les plugins GStreamer recommandés :
+
+```bash
+sudo apt install gstreamer1.0-libav gstreamer1.0-plugins-ugly gstreamer1.0-plugins-bad
+```
+
+Sans eux, Jellyfin transcode à la volée dans un format accepté par WebKitGTK (plus coûteux côté serveur).
+
+## Raccourcis clavier
+
+| Touche | Action |
+| --- | --- |
+| `Ctrl` + `R` ou `F5` | Recharger la page |
+| `F11` | Plein écran |
+| `Ctrl` + `+` / `−` / `0` | Zoom avant / arrière / remise à 100 % |
+| `Ctrl` + `Q` ou `W` | Fermer |
+
+## Reproduction du build
+
+1. Télécharger le WGT non signé de [JellyH TV 0.4.3](https://github.com/gringo1er-rgb/jellyh-tv/releases/tag/v0.4.3) et vérifier `SHA256SUMS.txt`.
+2. `python3 prepare_web.py /chemin/JellyH-TV-0.4.3-unsigned.wgt` génère `assets/` (bundle desktop, sans le shell Samsung ni son API native).
+3. `./build.sh` construit dans un conteneur **Ubuntu 24.04** (compatibilité LTS), exécute le smoke test headless puis produit `out/jellyh_<version>-1_amd64.deb`.
+4. Le smoke test (`tests/run_smoke.sh`) démarre un faux serveur Jellyfin (`tests/fixture.cjs`), lance l'app sous Xvfb et rejoue le parcours complet : connexion LAN, accueil compact, fond désactivable, tirer-pour-actualiser (accueil, fiche, médiathèque, série/saison/épisode, refus serveur), distribution, badge lu/non lu POST/DELETE. Il ne valide ni la lecture réelle d'un film ni le décodage matériel.
+
+## Licences des composants
+
+Le code d'adaptation Linux est sous GPL-2.0. Les textes d'origine de [Jellyfin Web](LICENSE-jellyfin-web) et de la [base JellyH TV / jellyfin-tizen](LICENSE-jellyfin-tizen) sont conservés ici et dans le paquet. Le bundle web embarqué provient de JellyH TV 0.4.3 (Jellyfin Web 12.4), adapté au desktop par `prepare_web.py`.

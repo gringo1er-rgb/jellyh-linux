@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=JellyH
+GenericName=Lecteur Jellyfin
+Comment=Client JellyH pour Jellyfin
+Exec=jellyh
+Icon=jellyh
+Categories=AudioVideo;Player;Network;
+Terminal=false
+StartupWMClass=jellyh

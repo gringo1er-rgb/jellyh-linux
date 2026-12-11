@@ -1,0 +1,16 @@
+Package: jellyh
+Version: @VERSION@-1
+Section: web
+Priority: optional
+Architecture: @ARCH@
+Depends: libgtk-3-0, libwebkit2gtk-4.1-0
+Recommends: gstreamer1.0-libav, gstreamer1.0-plugins-ugly, gstreamer1.0-plugins-bad
+Maintainer: Hervé Del Aguila <263745378+gringo1er-rgb@users.noreply.github.com>
+Homepage: https://github.com/gringo1er-rgb/jellyh-linux
+Description: Client Jellyfin JellyH pour Ubuntu
+ Client Jellyfin indépendant aligné sur JellyH TV : accueil à bandeau compact,
+ médiathèques et fiches avec distribution, badge lu / non lu interactif et
+ « tirer pour actualiser ». Le lecteur est celui de Jellyfin Web.
+ .
+ Pour une lecture fluide (H.264/AAC), installez les paquets GStreamer
+ recommandés (libav, plugins-ugly, plugins-bad).

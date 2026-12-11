@@ -1,0 +1,17 @@
+[package]
+name = "jellyh"
+version = "0.1.0"
+edition = "2021"
+description = "JellyH — client Jellyfin natif pour Ubuntu (Rust + WebKitGTK)"
+license = "GPL-2.0"
+
+[dependencies]
+gtk = "0.19"
+url = "2"
+wry = "0.58"
+include_dir = "0.7"
+percent-encoding = "2.3"
+
+[profile.release]
+lto = true
+strip = true
