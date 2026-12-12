@@ -110,6 +110,8 @@
                 throw new Error('l’épisode ne doit pas requérir sa propre image paysage');
             const cards = [...home.querySelectorAll('.jhtv-track .jhtv-card')];
             if (!cards.length) throw new Error('aucune vignette d’accueil');
+            const version = await waitFor(() => one('.jhtv-menu .jhtv-version', 'v'), 'numéro de version sous le logo');
+            if (!/^v\d+\.\d+/.test(version.textContent.trim())) throw new Error('version inattendue : ' + version.textContent);
             const horsAffiche = cards.filter(c => !c.classList.contains('jhtv-poster'));
             if (horsAffiche.length) throw new Error('vignettes non-affiche : ' + horsAffiche.map(c => c.getAttribute('aria-label')).join(', '));
             // Une série sans affiche ne doit JAMAIS voir son fond d'écran déguisé en affiche :
