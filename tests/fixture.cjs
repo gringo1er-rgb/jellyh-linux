@@ -47,7 +47,7 @@ const api = http.createServer((req, res) => {
     else if (p.endsWith('/users/public')) data = [];
     else if (p.endsWith('/users/authenticatebyname')) { logins++; data = {User:user,AccessToken:'FIXTURE_ONLY',ServerId:serverId,SessionInfo:{Id:'fixture'}}; }
     else if (p.endsWith('/users/me') || p.endsWith(`/users/${userId}`)) data = user;
-    else if (p.endsWith('/items/latest')) data = newFilm ? [item,newFilm] : [item];
+    else if (p.endsWith('/items/latest')) data = newFilm ? [item,newFilm,{Id:'artless-series', Type:'Series', Name:'Série sans affiche', ServerId:serverId, ImageTags:{}, BackdropImageTags:['bkg'], UserData:{}}] : [item,{Id:'artless-series', Type:'Series', Name:'Série sans affiche', ServerId:serverId, ImageTags:{}, BackdropImageTags:['bkg'], UserData:{}}];
     else if (p.endsWith('/views') || p.endsWith('/userviews')) data = {Items:[library,tvLibrary],TotalRecordCount:2};
     else if (p.endsWith(`/items/${library.Id}`)) data = library;
     else if (p.endsWith(`/items/${tvLibrary.Id}`)) data = tvLibrary;

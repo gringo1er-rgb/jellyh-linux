@@ -106,6 +106,13 @@
             if (!cards.length) throw new Error('aucune vignette d’accueil');
             const horsAffiche = cards.filter(c => !c.classList.contains('jhtv-poster'));
             if (horsAffiche.length) throw new Error('vignettes non-affiche : ' + horsAffiche.map(c => c.getAttribute('aria-label')).join(', '));
+            // Une série sans affiche ne doit JAMAIS voir son fond d'écran déguisé en affiche :
+            if (s.requests.some(([, p]) => p.includes('/items/artless-series/images/')))
+                throw new Error('le fond d’écran de la série sans affiche a été demandé');
+            const sansArt = cards.filter(c => (c.getAttribute('aria-label') || '').includes('Série sans affiche'));
+            if (!sansArt.length) throw new Error('carte « Série sans affiche » absente de l’accueil');
+            if (!sansArt.some(c => c.querySelector('.jhtv-thumb.jhtv-noart')))
+                throw new Error('placeholder attendu pour la carte sans affiche');
         }],
         ['fond desactivable', async () => {
             click(await waitFor(() => one('button', 'Personnaliser l’accueil'), 'bouton personnaliser'));
