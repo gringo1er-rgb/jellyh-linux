@@ -185,6 +185,23 @@
         ['tri conservé après rechargement', async () => {
             await waitFor(() => one('.jhtv-library .jhtv-sort', 'Date d’ajout'), 'tri conservé après reload', 20000);
         }],
+        ['tri films par date de sortie', async () => {
+            click(one('.jhtv-library .jhtv-sort', 'Trier'));
+            await waitFor(() => one('.jhtv-sortpanel button', 'Date d’ajout'), 'panneau tri films');
+            if (!one('.jhtv-sortpanel button', 'Date de sortie')) throw new Error('option « Date de sortie » absente des films');
+            if (one('.jhtv-sortpanel button', 'Sortie du dernier épisode')) throw new Error('option séries visible dans les films');
+            click(one('.jhtv-sortpanel button', 'Date de sortie'));
+            await waitFor(() => one('.jhtv-library .jhtv-sort', 'Date de sortie'), 'tri date de sortie appliqué');
+        }],
+        ['tri séries par dernier épisode', async () => {
+            click(leaf('.jhtv-menu', 'Séries de test'));
+            await waitFor(() => one('.jhtv-library .jhtv-title', 'Série de test'), 'page séries active');
+            click(one('.jhtv-library .jhtv-sort', 'Trier'));
+            await waitFor(() => one('.jhtv-sortpanel button', 'Sortie du dernier épisode'), 'option dernier épisode');
+            if (one('.jhtv-sortpanel button', 'Date de sortie')) throw new Error('option films visible dans les séries');
+            click(one('.jhtv-sortpanel button', 'Sortie du dernier épisode'));
+            await waitFor(() => one('.jhtv-library .jhtv-sort', 'Sortie du dernier épisode'), 'tri dernier épisode appliqué');
+        }],
         ['tirer serie', async () => {
             location.hash = '/details?id=series-test';
             await drag(await waitFor(() => leaf('.jhtv-details', 'Résumé de validation.'), 'fiche série'));

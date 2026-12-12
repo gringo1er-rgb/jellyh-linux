@@ -12,6 +12,7 @@ const item = { Id:'3295a2c3dd65402384d78f7c28bcbd01', Type:'Movie', MediaType:'V
     { Name:'Ben SansPhoto', Id:'person-2', Role:'Le vilain', Type:'Actor' }
 ] };
 const library = {Id:'lib-test', Name:'Films de test', CollectionType:'movies', Type:'CollectionFolder', ServerId:serverId};
+const tvLibrary = {Id:'lib-tv', Name:'Séries de test', CollectionType:'tvshows', Type:'CollectionFolder', ServerId:serverId};
 const fixtures = new Map([
     [item.Id,item],
     ['series-test',{...item,Id:'series-test',Type:'Series',Name:'Série de test'}],
@@ -47,8 +48,9 @@ const api = http.createServer((req, res) => {
     else if (p.endsWith('/users/authenticatebyname')) { logins++; data = {User:user,AccessToken:'FIXTURE_ONLY',ServerId:serverId,SessionInfo:{Id:'fixture'}}; }
     else if (p.endsWith('/users/me') || p.endsWith(`/users/${userId}`)) data = user;
     else if (p.endsWith('/items/latest')) data = newFilm ? [item,newFilm] : [item];
-    else if (p.endsWith('/views') || p.endsWith('/userviews')) data = {Items:[library],TotalRecordCount:1};
+    else if (p.endsWith('/views') || p.endsWith('/userviews')) data = {Items:[library,tvLibrary],TotalRecordCount:2};
     else if (p.endsWith(`/items/${library.Id}`)) data = library;
+    else if (p.endsWith(`/items/${tvLibrary.Id}`)) data = tvLibrary;
     else if (/\/items\/[^/]+$/.test(p) && fixtures.has(p.split('/').at(-1))) data = fixtures.get(p.split('/').at(-1));
     else if (req.method==='POST' && p.endsWith('/refresh')) {
         scans.push({path:p, metadata:url.searchParams.get('metadataRefreshMode'), images:url.searchParams.get('imageRefreshMode'), recursive:url.searchParams.get('Recursive')});
@@ -62,6 +64,7 @@ const api = http.createServer((req, res) => {
     else if (p.endsWith(`/playeditems/${item.Id}`)) { item.UserData.Played = req.method === 'POST'; data = item; }
     else if (p.endsWith('/thememedia')) data = { ThemeSongsResult:{OwnerId:item.Id,Items:[]},ThemeVideosResult:{OwnerId:item.Id,Items:[]},SoundtrackSongsResult:{OwnerId:item.Id,Items:[]} };
     else if (p.endsWith('/items') && url.searchParams.get('parentId')===library.Id) data = {Items:newFilm ? [item,newFilm] : [item],TotalRecordCount:newFilm ? 2 : 1};
+    else if (p.endsWith('/items') && url.searchParams.get('parentId')===tvLibrary.Id) data = {Items:[fixtures.get('series-test')],TotalRecordCount:1};
     else if (p.endsWith('/shows/nextup') || p.endsWith('/useritems/resume') || p.endsWith('/items') || p.endsWith('/similar') || p.endsWith('/collections')) data = {Items:[],TotalRecordCount:0};
     else if (p.includes('displaypreferences')) data = {Id:'usersettings',CustomPrefs:{}};
     res.writeHead(200, {'Content-Type':'application/json'});
