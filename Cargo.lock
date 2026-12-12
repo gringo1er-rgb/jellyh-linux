@@ -872,7 +872,7 @@ dependencies = [
 
 [[package]]
 name = "jellyh"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "gtk",
  "include_dir",

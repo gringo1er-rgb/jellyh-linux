@@ -102,6 +102,10 @@
                 throw new Error('l’épisode « À suivre » n’a pas demandé l’affiche de sa série');
             if (!s.requests.some(([, p]) => p.includes('/items/dexter-series/images/primary')))
                 throw new Error('l’épisode sans affiche de saison n’a pas demandé l’affiche de la série (SeriesPrimaryImageTag)');
+            if (s.requests.some(([, p]) => p.includes('/items/screenshot-ep/images/primary')))
+                throw new Error('la capture 16:9 d’un épisode a été demandée comme affiche');
+            if (!s.requests.some(([, p]) => p.includes('/items/columbo-s11/images/primary')))
+                throw new Error('l’épisode n’a pas demandé l’affiche de sa saison');
             if (s.requests.some(([, p]) => p.includes('/items/ep-next/images/')))
                 throw new Error('l’épisode ne doit pas requérir sa propre image paysage');
             const cards = [...home.querySelectorAll('.jhtv-track .jhtv-card')];
