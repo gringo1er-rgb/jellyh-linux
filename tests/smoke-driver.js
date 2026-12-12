@@ -95,6 +95,18 @@
             const ratio = hero.getBoundingClientRect().height / home.getBoundingClientRect().height;
             if (Math.abs(ratio - 0.35) >= 0.01) throw new Error('ratio héros ' + ratio);
         }],
+        ['accueil tout en affiches', async () => {
+            const home = await waitFor(() => one('.jhtv-home', ''), 'racine accueil');
+            const s = await state();
+            if (!s.requests.some(([, p]) => p.includes('/items/series-test/images/primary')))
+                throw new Error('l’épisode « À suivre » n’a pas demandé l’affiche de sa série');
+            if (s.requests.some(([, p]) => p.includes('/items/ep-next/images/')))
+                throw new Error('l’épisode ne doit pas requérir sa propre image paysage');
+            const cards = [...home.querySelectorAll('.jhtv-track .jhtv-card')];
+            if (!cards.length) throw new Error('aucune vignette d’accueil');
+            const horsAffiche = cards.filter(c => !c.classList.contains('jhtv-poster'));
+            if (horsAffiche.length) throw new Error('vignettes non-affiche : ' + horsAffiche.map(c => c.getAttribute('aria-label')).join(', '));
+        }],
         ['fond desactivable', async () => {
             click(await waitFor(() => one('button', 'Personnaliser l’accueil'), 'bouton personnaliser'));
             click(await waitFor(() => one('button', 'Fond d’écran dynamique'), 'bascule fond'));

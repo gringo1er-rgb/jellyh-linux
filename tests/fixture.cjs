@@ -65,7 +65,8 @@ const api = http.createServer((req, res) => {
     else if (p.endsWith('/thememedia')) data = { ThemeSongsResult:{OwnerId:item.Id,Items:[]},ThemeVideosResult:{OwnerId:item.Id,Items:[]},SoundtrackSongsResult:{OwnerId:item.Id,Items:[]} };
     else if (p.endsWith('/items') && url.searchParams.get('parentId')===library.Id) data = {Items:newFilm ? [item,newFilm] : [item],TotalRecordCount:newFilm ? 2 : 1};
     else if (p.endsWith('/items') && url.searchParams.get('parentId')===tvLibrary.Id) data = {Items:[fixtures.get('series-test')],TotalRecordCount:1};
-    else if (p.endsWith('/shows/nextup') || p.endsWith('/useritems/resume') || p.endsWith('/items') || p.endsWith('/similar') || p.endsWith('/collections')) data = {Items:[],TotalRecordCount:0};
+    else if (p.endsWith('/shows/nextup')) data = {Items:[{Id:'ep-next', Type:'Episode', MediaType:'Video', Name:'Épisode pilote', SeriesName:'Série de test', ServerId:serverId, ParentPrimaryImageItemId:'series-test', ParentPrimaryImageTag:'serieposter', ImageTags:{}, UserData:{PlaybackPositionTicks:0}}],TotalRecordCount:1};
+    else if (p.endsWith('/useritems/resume') || p.endsWith('/items') || p.endsWith('/similar') || p.endsWith('/collections')) data = {Items:[],TotalRecordCount:0};
     else if (p.includes('displaypreferences')) data = {Id:'usersettings',CustomPrefs:{}};
     res.writeHead(200, {'Content-Type':'application/json'});
     res.end(JSON.stringify(data));
