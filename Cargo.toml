@@ -1,6 +1,6 @@
 [package]
 name = "jellyh"
-version = "0.1.9"
+version = "0.1.10"
 edition = "2021"
 description = "JellyH — client Jellyfin natif pour Ubuntu (Rust + WebKitGTK)"
 license = "GPL-2.0"
