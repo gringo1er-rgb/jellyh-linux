@@ -2,6 +2,10 @@
 
 Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.3 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
 
+## Nouveauté 0.1.7 — affiche de la série en secours
+
+- Épisodes en accueil : affiche de la saison, sinon affiche de la série (cas « Dexter : Resurrection »), jamais de fond d'écran. Chaîne d'images identique au client officiel. Bundle JellyH TV 0.4.10.
+
 ## Nouveauté 0.1.6 — affiches réelles uniquement
 
 - L'accueil n'affiche plus que de vraies affiches verticales (affiche propre ou affiche de la série pour un épisode). Les fonds d'écran ne sont jamais déguisés en affiches ; un contenu sans affiche obtient un placeholder soigné (dégradé + initiales). Bundle JellyH TV 0.4.9.
@@ -30,7 +34,7 @@ Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubunt
 ## Installation
 
 ```bash
-sudo apt install ./jellyh_0.1.6-1_amd64.deb
+sudo apt install ./jellyh_0.1.7-1_amd64.deb
 ```
 
 Puis lancez **JellyH** depuis le menu des applications, ajoutez l'adresse de votre serveur Jellyfin dans l'application.
