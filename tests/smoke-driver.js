@@ -176,6 +176,15 @@
             if (JSON.stringify(s.scans[2]) !== JSON.stringify(want)) throw new Error('scan ' + JSON.stringify(s.scans[2]));
             if (!/#\/movies/.test(location.hash)) throw new Error('route ' + location.hash);
         }],
+        ['tri modifié puis rechargement', async () => {
+            click(await waitFor(() => one('.jhtv-library .jhtv-sort', 'Trier'), 'bouton tri'));
+            click(await waitFor(() => one('.jhtv-sortpanel button', 'Date d’ajout'), 'option date d’ajout'));
+            await waitFor(() => one('.jhtv-library .jhtv-sort', 'Date d’ajout'), 'tri appliqué');
+            location.reload(); // même rechargement que celui qui suit un scan
+        }, 'reload'],
+        ['tri conservé après rechargement', async () => {
+            await waitFor(() => one('.jhtv-library .jhtv-sort', 'Date d’ajout'), 'tri conservé après reload', 20000);
+        }],
         ['tirer serie', async () => {
             location.hash = '/details?id=series-test';
             await drag(await waitFor(() => leaf('.jhtv-details', 'Résumé de validation.'), 'fiche série'));
@@ -225,9 +234,9 @@
         try {
             await run();
             if (reload) {
-                // Le scan affiche ce badge puis recharge la page : on gèle ici le pilote,
+                // Le rechargement doit venir : on gèle ici le pilote,
                 // la reprise se fera à l'étape suivante dans le nouveau document.
-                await scanStarted();
+                if (reload === true) await scanStarted();
                 await new Promise(() => {});
             }
             post({ type: 'step', name, ok: true });
