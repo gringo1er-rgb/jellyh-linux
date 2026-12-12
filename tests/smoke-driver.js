@@ -140,6 +140,13 @@
             s = await state();
             if (!s.requests.some(([m, p]) => m === 'DELETE' && p.endsWith('/playeditems/' + ITEM))) throw new Error('DELETE manquant');
         }],
+        ['flèche retour fiche', async () => {
+            const back = await waitFor(() => one('.jhtv-details .jhtv-back', ''), 'flèche retour fiche');
+            click(back);
+            await waitFor(() => one('.jhtv-home .jhtv-title', 'Film de validation'), 'retour à l’accueil');
+            click(await homeButton('Ouvrir : Film de validation'));
+            await waitFor(() => one('.jhtv-details .jhtv-title', 'Film de validation'), 'fiche rouverte');
+        }],
         ['molette sur la fiche (scan ciblé)', async () => {
             const hero = await waitFor(() => one('.jhtv-details .jhtv-hero', ''), 'héros de fiche');
             for (let i = 0; i < 4; i++) wheel(hero, 0, -24);
@@ -155,6 +162,7 @@
             await waitFor(() => one('.jhtv-details .jhtv-menu', 'Films de test'), 'menu médiathèque');
             click(leaf('.jhtv-details .jhtv-menu', 'Films de test'));
             const grid = await waitFor(() => one('.jhtv-library .jhtv-gridwrap', 'Film détecté après analyse'), 'grille médiathèque');
+            if (!one('.jhtv-library .jhtv-back', '')) throw new Error('flèche retour absente de la médiathèque');
             wheel(grid, 160, -96);
             await sleep(400);
             const s = await state();
