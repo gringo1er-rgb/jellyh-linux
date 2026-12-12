@@ -198,7 +198,16 @@
             await waitFor(() => one('.jhtv-library .jhtv-title', 'Série de test'), 'page séries active');
             click(one('.jhtv-library .jhtv-sort', 'Trier'));
             await waitFor(() => one('.jhtv-sortpanel button', 'Sortie du dernier épisode'), 'option dernier épisode');
+            if (!one('.jhtv-sortpanel button', 'Date d’ajout du dernier épisode')) throw new Error('option « Date d’ajout du dernier épisode » absente des séries');
+            if (!one('.jhtv-sortpanel button', 'Date d’ajout de la série')) throw new Error('option « Date d’ajout de la série » absente des séries');
             if (one('.jhtv-sortpanel button', 'Date de sortie')) throw new Error('option films visible dans les séries');
+            click(one('.jhtv-sortpanel button', 'Date d’ajout du dernier épisode'));
+            await waitFor(() => one('.jhtv-library .jhtv-sort', 'Date d’ajout du dernier épisode'), 'tri ajout épisode appliqué');
+            const s = await state();
+            if (!s.requests.some(([m, p, sb]) => m === 'GET' && p.endsWith('/items') && sb === 'DateLastContentAdded,SortName'))
+                throw new Error('le serveur n’a pas reçu SortBy=DateLastContentAdded,SortName');
+            click(one('.jhtv-library .jhtv-sort', 'Trier'));
+            await waitFor(() => one('.jhtv-sortpanel button', 'Sortie du dernier épisode'), 'panneau rouvert');
             click(one('.jhtv-sortpanel button', 'Sortie du dernier épisode'));
             await waitFor(() => one('.jhtv-library .jhtv-sort', 'Sortie du dernier épisode'), 'tri dernier épisode appliqué');
         }],

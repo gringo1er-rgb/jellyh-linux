@@ -30,7 +30,7 @@ const serverInfo = { Id:serverId, ServerName:'JellyH Test', ProductName:'Jellyfi
 const api = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://fixture.invalid');
     const p = url.pathname.toLowerCase();
-    requests.push([req.method,p]);
+    requests.push([req.method,p,url.searchParams.get('SortBy')||url.searchParams.get('sortBy')||'']);
     res.setHeader('Access-Control-Allow-Origin','*');
     res.setHeader('Access-Control-Allow-Methods','GET,POST,DELETE,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', req.headers['access-control-request-headers'] || '*');
