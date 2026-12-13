@@ -2,6 +2,12 @@
 
 Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.3 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
 
+## Nouveauté 0.1.11 — loupe souris et sortie de recherche
+
+- **Loupe à la souris / au pavé tactile** : le geste est désormais reconnu en `pointerup` / `touchend` (plus seulement `click`), avec anti-rebond — la loupe en haut à droite fonctionne enfin proprement à la souris.
+- **Sortie de la recherche débloquée** : quitter la recherche (touche Retour, `Échap`, flèche gauche) ne gèle plus la navigation — la route React émet l'événement `viewshow` attendu et le retour utilise l'historique brut. La flèche gauche depuis la première colonne du clavier virtuel ramène au rail.
+- Bundle JellyH TV **0.4.15**.
+
 ## Nouveauté 0.1.10 — loupe de recherche
 
 - Une petite **loupe** ronde apparaît en haut à droite de l'accueil, des médiathèques, des fiches et de la recherche : un clic ouvre directement la recherche.
