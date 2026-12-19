@@ -1,6 +1,14 @@
 # JellyH pour Ubuntu
 
-Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.3 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.17 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Nouveauté 0.1.12 — médiathèques paginées et lecture des séries corrigée
+
+- **Les médiathèques chargent les titres par pages de 48** au lieu de tout charger d'un coup : ouverture plus rapide, mémoire maîtrisée, et accès à l'intégralité du catalogue via les boutons « Page précédente / suivante » (plus de plafond à 1 000 titres).
+- **Une erreur réseau** affiche un message et un bouton **Réessayer** au lieu d'une médiathèque vide ; un catalogue qui rétrécit se recale sur la dernière page valide.
+- **Bouton « Lecture » d'une fiche série** : la recherche du prochain épisode non vu utilisait un paramètre que le serveur ignore silencieusement — un contenu d'une autre médiathèque pouvait démarrer. Utilise désormais l'endpoint officiel `/Shows/NextUp`, avec repli sur le premier épisode.
+- **Retour de fiche** : l'affiche ouverte retrouve exactement le focus, même si une page arrivait en retard.
+- Bundle JellyH TV **0.4.17**.
 
 ## Nouveauté 0.1.11 — loupe souris et sortie de recherche
 
