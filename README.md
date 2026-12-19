@@ -1,6 +1,11 @@
 # JellyH pour Ubuntu
 
-Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.18 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.19 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Nouveauté 0.1.14 — recherche au clavier physique
+
+- La page **Rechercher** accepte le **clavier réel** : frappe directe (lettres, chiffres, ponctuation, espace, retour arrière), résultats lancés après une courte pause. Le clavier virtuel reste utilisable à la souris.
+- Bundle JellyH TV **0.4.19**. Smoke test (WebKitGTK, xvfb) repassé pendant la construction.
 
 ## Nouveauté 0.1.13 — titres supprimés : plus d'écran vide
 
