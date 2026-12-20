@@ -1,6 +1,12 @@
 # JellyH pour Ubuntu
 
-Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.21 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.22 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Nouveauté 0.1.16 — infos média et suppression selon les droits
+
+- **Bouton « Infos média »** sur les fiches film/épisode : conteneur, taille, débit, pistes vidéo/audio/sous-titres, chemin du fichier (si le serveur l'expose).
+- **Bouton « Supprimer »** affiché seulement si le compte y est autorisé côté serveur ; avec le droit approprié, option d'effacer aussi le fichier sur le disque.
+- Bundle JellyH TV **0.4.22**. Smoke test (WebKitGTK, xvfb) repassé pendant la construction.
 
 ## Nouveauté 0.1.15 — un clic ouvre la fiche, jamais la lecture
 
