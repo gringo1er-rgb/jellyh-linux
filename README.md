@@ -1,6 +1,10 @@
 # JellyH pour Ubuntu
 
-Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.19 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.21 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Nouveauté 0.1.15 — un clic ouvre la fiche, jamais la lecture
+
+- Cliquer une affiche sur l'accueil (y compris « Reprendre la lecture ») ouvre **la fiche** du film ou de l'épisode au lieu de lancer la vidéo ; lecture via les boutons « Lire » / « Reprendre ». Bundle JellyH TV **0.4.21**. Smoke test (WebKitGTK, xvfb) repassé pendant la construction.
 
 ## Nouveauté 0.1.14 — recherche au clavier physique
 
