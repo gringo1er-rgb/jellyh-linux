@@ -88,6 +88,8 @@ sudo apt install ./jellyh_0.1.9-1_amd64.deb
 
 Puis lancez **JellyH** depuis le menu des applications, ajoutez l'adresse de votre serveur Jellyfin dans l'application.
 
+Les machines **RISC-V 64 bits** (Banana Pi BPI-F3, Armbian Noble/Trixie) utilisent le paquet `jellyh_<version>-1_riscv64.deb`, interface identique. Attention : pas de décodage vidéo matériel sur ces cartes — le H.264 1080p est décodé par le CPU, et le 4K/HEVC passe par un transcodage côté serveur Jellyfin.
+
 Le fichier `SHA256SUMS.txt` permet de vérifier l'intégrité du paquet :
 
 ```bash
@@ -119,6 +121,7 @@ Sans eux, Jellyfin transcode à la volée dans un format accepté par WebKitGTK 
 2. `python3 prepare_web.py /chemin/JellyH-TV-0.4.3-unsigned.wgt` génère `assets/` (bundle desktop, sans le shell Samsung ni son API native).
 3. `./build.sh` construit dans un conteneur **Ubuntu 24.04** (compatibilité LTS), exécute le smoke test headless puis produit `out/jellyh_<version>-1_amd64.deb`.
 4. Le smoke test (`tests/run_smoke.sh`) démarre un faux serveur Jellyfin (`tests/fixture.cjs`), lance l'app sous Xvfb et rejoue le parcours complet : connexion LAN, accueil compact, fond désactivable, tirer-pour-actualiser (accueil, fiche, médiathèque, série/saison/épisode, refus serveur), distribution, badge lu/non lu POST/DELETE. Il ne valide ni la lecture réelle d'un film ni le décodage matériel.
+5. Build croisé **riscv64** : sysroot Ubuntu 24.04 riscv64 (debootstrap + extraction manuelle des `.deb`), toolchain `gcc-riscv64-linux-gnu`, cible `riscv64gc-unknown-linux-gnu`, puis `ARCH=riscv64 bash packaging/build_deb.sh`. Produit `out/jellyh_<version>-1_riscv64.deb` (glibc ≥ 2.34).
 
 ## Licences des composants
 
