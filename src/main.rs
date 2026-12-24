@@ -124,6 +124,9 @@ fn main() {
     let fullscreen = Rc::new(Cell::new(false));
 
     app.connect_activate(move |application| {
+        if let Some(settings) = gtk::Settings::default() {
+            settings.set_gtk_application_prefer_dark_theme(true);
+        }
         let window = ApplicationWindow::new(application);
         window.set_title("JellyH");
         window.set_default_size(1280, 800);
@@ -135,6 +138,7 @@ fn main() {
 
         let mut builder = WebViewBuilder::new()
             .with_url(&entry)
+            .with_background_color((11, 17, 24, 255))
             .with_clipboard(true)
             .with_navigation_handler({
                 let base_url = base_url.clone();

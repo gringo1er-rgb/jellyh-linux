@@ -4,13 +4,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
 ARCH=${ARCH:-$(dpkg --print-architecture)}
+BIN=${BIN:-target/release/jellyh}
 STAGE=out/jellyh_${VERSION}_${ARCH}
 DEB=out/jellyh_${VERSION}-1_${ARCH}.deb
-test -x target/release/jellyh || { echo "Construisez d'abord cargo build --release"; exit 1; }
+test -x "$BIN" || { echo "Construisez d'abord cargo build --release ($BIN manquant)"; exit 1; }
 rm -rf "$STAGE" "$DEB"
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/bin" "$STAGE/usr/share/applications" \
          "$STAGE/usr/share/icons/hicolor/512x512/apps" "$STAGE/usr/share/doc/jellyh"
-install -m 0755 target/release/jellyh "$STAGE/usr/bin/jellyh"
+install -m 0755 "$BIN" "$STAGE/usr/bin/jellyh"
 install -m 0644 assets/icon.png "$STAGE/usr/share/icons/hicolor/512x512/apps/jellyh.png"
 install -m 0644 packaging/jellyh.desktop "$STAGE/usr/share/applications/jellyh.desktop"
 sed -e "s/@VERSION@/$VERSION/" -e "s/@ARCH@/$ARCH/" packaging/control.template > "$STAGE/DEBIAN/control"

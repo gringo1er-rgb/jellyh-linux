@@ -1,6 +1,14 @@
 # JellyH pour Ubuntu
 
-Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)**, aligné sur JellyH TV 0.4.22 : accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser** (clic-glissé vers le bas ou deux doigts sur la molette, depuis le haut du contenu). Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)** et **RISC-V 64 bits (Banana Pi BPI-F3 / Armbian Noble & Trixie)**, aligné sur JellyH TV 0.5.0 : interface modernisée et fluide 60 fps, **autorisation Connexion rapide**, accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser**. Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
+
+## Nouveauté 0.2.0 — interface modernisée, navigation fluide et Connexion rapide (Ubuntu & RISC-V)
+
+- **Navigation fluide 60 fps (*smooth*)** : défilement animé `cubic ease-out` interruptible sur l’accueil (rangées horizontales et étagère verticale), les médiathèques, les fiches (épisodes et distribution), la recherche et le rail latéral.
+- **Interface modernisée (identité JellyH préservée)** : zoom subtil et halo cyan lumineux au survol/focus, surbrillance de la rangée active, crossfade cinématique des décors avec pré-décodage asynchrone (`img.decode()`), dégradés Hero adoucis, note (`★`) et durée ajoutées au bandeau Hero, barres de progression et badges « Vu » affinés, badge de version **`v0.2.0`** pilule sous le logo.
+- **Autorisation Connexion rapide (Quick Connect)** : bouton « **Connexion rapide** » en bas du rail latéral pour saisir le code à 6 chiffres affiché sur un autre appareil (TV Samsung, téléphone, navigateur…) et l’autoriser en un clic (`POST /QuickConnect/Authorize`), avec sélecteur de compte pour les administrateurs et avertissement si désactivé côté serveur (`GET /QuickConnect/Enabled`).
+- **Intégration GTK sombre** : thème sombre GTK préféré pour la barre de titre, fond WebKitGTK `#0b1118` sans flash blanc au démarrage, pilule « Tirer pour actualiser » en verre dépoli.
+- **Paquets `amd64` (Ubuntu) et `riscv64` (Banana Pi BPI-F3 / Armbian)** construits depuis le même bundle **JellyH TV 0.5.0** ; smoke test WebKitGTK (xvfb) validé sur `amd64`.
 
 ## Nouveauté 0.1.16 — infos média et suppression selon les droits
 
