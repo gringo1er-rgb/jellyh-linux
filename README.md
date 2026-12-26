@@ -2,6 +2,10 @@
 
 Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)** et **RISC-V 64 bits (Banana Pi BPI-F3 / Armbian Noble & Trixie)**, aligné sur JellyH TV 0.5.0 : interface modernisée et fluide 60 fps, **autorisation Connexion rapide**, accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser**. Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
 
+## Nouveauté 0.2.3 — correction effective des tuiles séries en doublon (Ubuntu & RISC-V)
+
+- Intègre le bundle web régénéré (**0.5.3**) corrigeant définitivement les tuiles séries en doublon et la navigation sur l’accueil (`amd64` et `riscv64`).
+
 ## Nouveauté 0.2.2 — correction des tuiles séries en doublon (Ubuntu & RISC-V)
 
 - **Plus de tuiles série en double ni de blocage de navigation** dans « Ajouts récents » et les médiathèques (paquets `amd64` et `riscv64`, bundle TV **0.5.2**).
