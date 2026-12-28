@@ -2,6 +2,10 @@
 
 Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)** et **RISC-V 64 bits (Banana Pi BPI-F3 / Armbian Noble & Trixie)**, aligné sur JellyH TV 0.5.0 : interface modernisée et fluide 60 fps, **autorisation Connexion rapide**, accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser**. Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
 
+## Nouveauté 0.2.5 — fiches acteurs cliquables avec filmographie (Ubuntu & RISC-V)
+
+- Cliquer ou valider une vignette d’acteur dans la « Distribution » d’un film ou d’un épisode ouvre sa fiche complète : portrait, dates et lieu de naissance, biographie extensible, et grilles **Films** et **Séries** (`amd64` et `riscv64`, bundle TV **0.5.6**).
+
 ## Nouveauté 0.2.4 — correction des épisodes orphelins (Ubuntu & RISC-V)
 
 - Plus d’épisodes de séries aléatoires ni de file de lecture polluée pour les fichiers vidéo isolés dans un dossier temporaire (`amd64` et `riscv64`, bundle TV **0.5.4**).
