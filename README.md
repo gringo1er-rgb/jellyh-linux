@@ -2,6 +2,18 @@
 
 Client Jellyfin indépendant en **Rust** (fenêtre GTK + WebKitGTK) pour **Ubuntu 24.04 et ultérieurs (x86_64)** et **RISC-V 64 bits (Banana Pi BPI-F3 / Armbian Noble & Trixie)**, aligné sur JellyH TV 0.5.0 : interface modernisée et fluide 60 fps, **autorisation Connexion rapide**, accueil à bandeau compact, fond anthracite en option, médiathèques et fiches, **distribution** sur les fiches (photo, nom, rôle), navigation **série → saisons → épisodes → fiche d'épisode**, badge **lu / non lu interactif** qui lit et met à jour la valeur réelle du serveur, et **tirer pour actualiser**. Le lecteur est celui de Jellyfin Web. Aucun serveur ni identifiant n'est préconfiguré. Pas de Chromecast.
 
+## Aperçu de l’interface
+
+![Accueil JellyH Linux](docs/screenshots/accueil.jpg)
+
+| Fiche film & distribution cliquable | Fiche acteur & filmographie |
+| :---: | :---: |
+| ![Fiche film JellyH Linux](docs/screenshots/fiche-film.jpg) | ![Fiche acteur JellyH Linux](docs/screenshots/fiche-acteur.jpg) |
+
+| Médiathèque paginée & filtres de tri | Autorisation Connexion rapide (Quick Connect) |
+| :---: | :---: |
+| ![Médiathèque JellyH Linux](docs/screenshots/mediatheque.jpg) | ![Connexion rapide JellyH Linux](docs/screenshots/connexion-rapide.jpg) |
+
 ## Nouveauté 0.2.5 — fiches acteurs cliquables avec filmographie (Ubuntu & RISC-V)
 
 - Cliquer ou valider une vignette d’acteur dans la « Distribution » d’un film ou d’un épisode ouvre sa fiche complète : portrait, dates et lieu de naissance, biographie extensible, et grilles **Films** et **Séries** (`amd64` et `riscv64`, bundle TV **0.5.6**).
